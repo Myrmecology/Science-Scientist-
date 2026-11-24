@@ -1,0 +1,97 @@
+# ==============================================================================
+#  Science Scientist: .gitattributes
+#  Normalizes line endings and marks binary files so Git never corrupts them.
+#
+#  Why this matters on Windows: Windows uses CRLF line endings, while the
+#  JavaScript tooling ecosystem (Prettier, ESLint, Vite) expects LF. Without
+#  this file, line endings can flip back and forth between commits, producing
+#  noisy diffs and lint errors. Everything here is stored and checked out as LF.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+#  Default: auto-detect text files and normalize them to LF
+# ------------------------------------------------------------------------------
+*                   text=auto eol=lf
+
+# ------------------------------------------------------------------------------
+#  Source code and configuration (explicitly text, LF)
+# ------------------------------------------------------------------------------
+*.ts                text eol=lf
+*.tsx               text eol=lf
+*.js                text eol=lf
+*.mjs               text eol=lf
+*.cjs               text eol=lf
+*.json              text eol=lf
+*.jsonc             text eol=lf
+*.css               text eol=lf diff=css
+*.html              text eol=lf diff=html
+*.md                text eol=lf diff=markdown
+*.svg               text eol=lf
+*.yml               text eol=lf
+*.yaml              text eol=lf
+*.txt               text eol=lf
+*.sh                text eol=lf
+
+# Dotfiles without extensions
+.gitignore          text eol=lf
+.gitattributes      text eol=lf
+.editorconfig       text eol=lf
+.nvmrc              text eol=lf
+.npmrc              text eol=lf
+.prettierrc.json    text eol=lf
+.prettierignore     text eol=lf
+
+# ------------------------------------------------------------------------------
+#  Windows-only scripts must keep CRLF to run correctly
+# ------------------------------------------------------------------------------
+*.bat               text eol=crlf
+*.cmd               text eol=crlf
+*.ps1               text eol=crlf
+
+# ------------------------------------------------------------------------------
+#  Lockfile: text with LF, collapsed by default in GitHub diffs.
+#  Diffs stay available so dependency changes can always be reviewed.
+# ------------------------------------------------------------------------------
+package-lock.json   text eol=lf linguist-generated=true
+
+# ------------------------------------------------------------------------------
+#  Binary files: never normalize, never diff as text, never merge
+# ------------------------------------------------------------------------------
+# Images
+*.png               binary
+*.jpg               binary
+*.jpeg              binary
+*.gif               binary
+*.webp              binary
+*.avif              binary
+*.ico               binary
+*.bmp               binary
+
+# Fonts
+*.woff              binary
+*.woff2             binary
+*.ttf               binary
+*.otf               binary
+*.eot               binary
+
+# 3D assets and textures (Babylon.js)
+*.glb               binary
+*.gltf              text eol=lf
+*.bin               binary
+*.ktx               binary
+*.ktx2              binary
+*.env               binary
+*.dds               binary
+*.hdr               binary
+
+# Media, documents, archives
+*.mp3               binary
+*.wav               binary
+*.ogg               binary
+*.mp4               binary
+*.webm              binary
+*.pdf               binary
+*.zip               binary
+*.gz                binary
+*.7z                binary
+*.wasm              binary

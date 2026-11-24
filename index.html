@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+
+    <!--
+      Content-Security-Policy: the browser refuses anything not listed here.
+        - Scripts: only our own bundled files. No inline scripts, no eval.
+        - Styles: our files, plus inline styles required by KaTeX math layout
+          and Vite's development style injection.
+        - Images/fonts: our own files (data:/blob: for generated textures).
+        - No plugins, no frames, no forms, no <base> tag hijacking.
+      Nothing in this app ever contacts an external server.
+    -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="An interactive 3D learning experience that teaches parameterized complexity and kernelization from zero."
+    />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f3efe6" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#16171a" media="(prefers-color-scheme: dark)" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <title>Science Scientist: Parameterized Complexity &amp; Kernelization</title>
+  </head>
+
+  <body>
+    <!-- Keyboard users can jump straight past the header -->
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- 3D scroll-journey background (Babylon.js). Decorative only. -->
+    <canvas id="scene-canvas" class="scene-canvas" aria-hidden="true" tabindex="-1"></canvas>
+
+    <header class="site-header" id="site-header">
+      <a class="site-title" href="#top">
+        <span class="site-title__name">Science Scientist</span>
+        <span class="site-title__subtitle">Parameterized Complexity &amp; Kernelization</span>
+      </a>
+
+      <div class="site-header__actions">
+        <button
+          type="button"
+          class="icon-button"
+          id="nav-toggle"
+          aria-controls="chapter-nav"
+          aria-expanded="false"
+        >
+          Chapters
+        </button>
+        <button
+          type="button"
+          class="icon-button"
+          id="theme-toggle"
+          role="switch"
+          aria-checked="false"
+          aria-label="Dark mode"
+        >
+          Theme
+        </button>
+        <button
+          type="button"
+          class="icon-button"
+          id="settings-toggle"
+          aria-controls="settings-panel"
+          aria-expanded="false"
+        >
+          Settings
+        </button>
+      </div>
+    </header>
+
+    <!-- Chapter navigation (filled in by src/render/navigation.ts) -->
+    <nav class="chapter-nav" id="chapter-nav" aria-label="Chapters" hidden></nav>
+
+    <!-- Settings panel (filled in by src/render/settingsPanel.ts) -->
+    <aside class="settings-panel" id="settings-panel" aria-label="Settings" hidden></aside>
+
+    <!-- All learning content (filled in by src/render/chapterRenderer.ts) -->
+    <main class="content" id="main" tabindex="-1">
+      <div id="chapters"></div>
+    </main>
+
+    <!-- Shared glossary tooltip (driven by src/render/glossaryTooltips.ts) -->
+    <div class="glossary-tooltip" id="glossary-tooltip" role="tooltip" hidden></div>
+
+    <!-- The 3D spider walks on this transparent overlay. Never blocks clicks. -->
+    <canvas id="spider-canvas" class="spider-canvas" aria-hidden="true" tabindex="-1"></canvas>
+
+    <noscript>
+      <p class="noscript-message">
+        Science Scientist is an interactive application and needs JavaScript enabled to run.
+      </p>
+    </noscript>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
